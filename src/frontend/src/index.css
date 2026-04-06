@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Dark mode as default — trading dashboard */
+    --background: 0.13 0.012 240;
+    --foreground: 0.92 0.008 240;
+    --card: 0.17 0.016 240;
+    --card-foreground: 0.92 0.008 240;
+    --popover: 0.19 0.018 240;
+    --popover-foreground: 0.92 0.008 240;
+    --primary: 0.6 0.2 264;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.22 0.018 240;
+    --secondary-foreground: 0.92 0.008 240;
+    --muted: 0.21 0.016 240;
+    --muted-foreground: 0.58 0.018 240;
+    --accent: 0.22 0.02 240;
+    --accent-foreground: 0.92 0.008 240;
+    --destructive: 0.62 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.26 0.02 240;
+    --input: 0.22 0.018 240;
+    --ring: 0.55 0.18 264;
+
+    /* Semantic extras */
+    --signal-buy: 0.72 0.19 155;
+    --signal-sell: 0.62 0.22 22;
+    --signal-buy-muted: 0.45 0.14 155;
+    --signal-sell-muted: 0.42 0.18 22;
+    --profit-green: 0.72 0.19 155;
+    --electric-blue: 0.6 0.2 264;
+    --surface-glow-buy: 0.55 0.15 155;
+    --surface-glow-sell: 0.55 0.18 22;
+
+    --chart-1: 0.6 0.2 264;
+    --chart-2: 0.72 0.19 155;
+    --chart-3: 0.62 0.22 22;
+    --chart-4: 0.75 0.18 84;
+    --chart-5: 0.65 0.2 303;
+
+    --sidebar: 0.15 0.014 240;
+    --sidebar-foreground: 0.92 0.008 240;
+    --sidebar-primary: 0.6 0.2 264;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.19 0.018 240;
+    --sidebar-accent-foreground: 0.92 0.008 240;
+    --sidebar-border: 0.26 0.02 240;
+    --sidebar-ring: 0.55 0.18 264;
+  }
+
+  .dark {
+    --background: 0.13 0.012 240;
+    --foreground: 0.92 0.008 240;
+    --card: 0.17 0.016 240;
+    --card-foreground: 0.92 0.008 240;
+    --popover: 0.19 0.018 240;
+    --popover-foreground: 0.92 0.008 240;
+    --primary: 0.6 0.2 264;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.22 0.018 240;
+    --secondary-foreground: 0.92 0.008 240;
+    --muted: 0.21 0.016 240;
+    --muted-foreground: 0.58 0.018 240;
+    --accent: 0.22 0.02 240;
+    --accent-foreground: 0.92 0.008 240;
+    --destructive: 0.62 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.26 0.02 240;
+    --input: 0.22 0.018 240;
+    --ring: 0.55 0.18 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .font-mono-data {
+    font-family: "Geist Mono", monospace;
+  }
+  .signal-buy-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.48 0.18 155),
+      oklch(0.38 0.14 155)
+    );
+  }
+  .signal-sell-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.22 22),
+      oklch(0.42 0.18 22)
+    );
+  }
+  .card-surface {
+    background: linear-gradient(
+      145deg,
+      oklch(0.19 0.018 240),
+      oklch(0.16 0.014 240)
+    );
+  }
+  .active-card-buy {
+    box-shadow: 0 0 0 1.5px oklch(0.72 0.19 155 / 0.6), 0 4px 24px
+      oklch(0.72 0.19 155 / 0.15);
+  }
+  .active-card-sell {
+    box-shadow: 0 0 0 1.5px oklch(0.62 0.22 22 / 0.6), 0 4px 24px
+      oklch(0.62 0.22 22 / 0.15);
+  }
+  .card-default-shadow {
+    box-shadow: 0 2px 12px oklch(0 0 0 / 0.3), 0 1px 3px oklch(0 0 0 / 0.2);
+  }
+  .tab-active-indicator {
+    background: linear-gradient(90deg, oklch(0.6 0.2 264), oklch(0.55 0.22 264));
+  }
+}
